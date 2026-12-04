@@ -230,17 +230,17 @@ CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap');
 
 :root {
-  --mint: #E8F6EF;
-  --ink: #0E3B2E;
-  --sun: #FFC83D;
-  --coral: #FF6B5E;
-  --lilac: #8B7CF6;
+  --mint: #EFE7FF;
+  --ink: #1E0F3C;
+  --sun: #C8FF3D;
+  --coral: #FF3B5C;
+  --lilac: #8B5CF6;
 }
 
 /* page + faint emoji wallpaper */
 .stApp {
   background-color: var(--mint);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ctext x='14' y='44' font-size='28' opacity='.16'%3E💰%3C/text%3E%3Ctext x='118' y='88' font-size='28' opacity='.16'%3E🪙%3C/text%3E%3Ctext x='36' y='150' font-size='28' opacity='.16'%3E💳%3C/text%3E%3Ctext x='140' y='180' font-size='28' opacity='.16'%3E🐷%3C/text%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ctext x='14' y='44' font-size='28' opacity='.16'%3E✨%3C/text%3E%3Ctext x='118' y='88' font-size='28' opacity='.16'%3E💸%3C/text%3E%3Ctext x='36' y='150' font-size='28' opacity='.16'%3E💜%3C/text%3E%3Ctext x='140' y='180' font-size='28' opacity='.16'%3E🔥%3C/text%3E%3C/svg%3E");
   color: var(--ink);
 }
 .stApp, .stApp p, .stApp label, .stApp input, .stApp button, .stApp li {
@@ -252,8 +252,8 @@ CSS = """
 
 /* hero */
 .stApp .hero {
-  background: linear-gradient(135deg, var(--ink) 0%, #14654B 100%);
-  border-radius: 28px; padding: 24px 28px; margin-bottom: 30px;
+  background: linear-gradient(135deg, #F0359A 0%, #8B5CF6 55%, #2F9CF0 100%);
+  border: 2px solid var(--ink); border-radius: 28px; padding: 24px 28px; margin-bottom: 30px;
   display: flex; align-items: center; gap: 22px;
   box-shadow: 0 8px 0 var(--sun);
 }
@@ -262,7 +262,7 @@ CSS = """
   font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 2.2rem;
   line-height: 1.1; margin: 0; padding: 0; color: #fff;
 }
-.stApp .hero p { margin: 6px 0 0; color: #CFEFE1; }
+.stApp .hero p { margin: 6px 0 0; color: #fff; font-weight: 700; }
 @keyframes bob { 50% { transform: translateY(-7px) rotate(-5deg); } }
 @media (prefers-reduced-motion: reduce) { .stApp .hero .big { animation: none; } }
 
@@ -286,8 +286,8 @@ CSS = """
 .stApp [data-testid="stWidgetLabel"] p,
 .stApp [data-testid="stCheckbox"] p,
 .stApp [data-testid="stCaptionContainer"] { color: var(--ink); font-weight: 700; }
-.stApp div[data-baseweb="input"], .stApp div[data-baseweb="base-input"] { background: #F6FBF8; border-radius: 12px; }
-.stApp div[data-baseweb="input"] { border: 2px solid #BFD9CC; }
+.stApp div[data-baseweb="input"], .stApp div[data-baseweb="base-input"] { background: #FAF6FF; border-radius: 12px; }
+.stApp div[data-baseweb="input"] { border: 2px solid #D6C8F5; }
 .stApp div[data-baseweb="input"]:focus-within { border-color: var(--ink); }
 .stApp input { color: var(--ink); }
 
@@ -297,7 +297,7 @@ CSS = """
   padding: .55rem 1.5rem; box-shadow: 0 4px 0 var(--ink);
   transition: transform .08s, box-shadow .08s;
 }
-.stApp [data-testid="stFormSubmitButton"] button:hover { background: #FFD76B; color: var(--ink); border-color: var(--ink); }
+.stApp [data-testid="stFormSubmitButton"] button:hover { background: #DBFF7A; color: var(--ink); border-color: var(--ink); }
 .stApp [data-testid="stFormSubmitButton"] button:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
 .stApp [data-testid="stFormSubmitButton"] button p { color: inherit; font-weight: 800; font-size: 1.05rem; }
 .stApp button[kind="primaryFormSubmit"], .stApp button[data-testid="stBaseButton-primaryFormSubmit"] {
@@ -327,7 +327,7 @@ CSS = """
 
 /* bank card, balance, info rows */
 .stApp .bank-card {
-  background: linear-gradient(135deg, var(--lilac), #5B4BDB); color: #fff;
+  background: linear-gradient(135deg, #F0359A, #8B5CF6 60%, #2F9CF0); color: #fff;
   border: 2px solid var(--ink); border-radius: 22px; padding: 22px 26px;
   box-shadow: 0 6px 0 var(--ink); margin: 4px 0 22px;
 }
@@ -374,9 +374,9 @@ def render(markup):
 
 def hero():
     render(
-        """<div class="hero"><div class="big">🐷</div>
+        """<div class="hero"><div class="big">😎</div>
         <div><h1>Bank Management System</h1>
-        <p>💚 Your money, safe and simple. Open, save, spend and manage — all in one place.</p></div></div>"""
+        <p>💜 Open it, stack it, spend it. Zero stress, all vibes. ✨</p></div></div>"""
     )
 
 
@@ -512,7 +512,7 @@ def show_new_account(ok, result):
         st.error(result, icon="🚫")
         return
     st.balloons()
-    st.success("Account created — welcome aboard!", icon="🎉")
+    st.success("You're in! Your account is live.", icon="🎉")
     render(bank_card(holder_names(result), result["account no."], result["type"]))
     st.warning("Save your account number — you need it to log in.", icon="📌")
     st.caption("📋 Tap the copy icon to grab your account number")
@@ -520,7 +520,7 @@ def show_new_account(ok, result):
 
 
 def page_create():
-    page_head("🆕", "Open an account", "Pick the account that fits you. It takes under a minute.", "#FFE9A8")
+    page_head("🆕", "Open an account", "Pick the account that fits you. It takes under a minute.", "#FFD6EC")
     solo, minor, joint = st.tabs(["🧑 Savings", "🧒 Minor", "👫 Joint"])
 
     with solo:
@@ -560,7 +560,7 @@ def page_create():
 
 
 def page_deposit():
-    page_head("💰", "Deposit money", "Add up to 10,000 in a single deposit.", "#C9F1DD")
+    page_head("💰", "Deposit money", "Add up to 10,000 in a single deposit.", "#E4FFA8")
     with st.form("deposit_form"):
         acc, pin = credentials("dep")
         amount = st.number_input("💵 Amount (max 10,000)", min_value=0, step=100)
@@ -569,12 +569,12 @@ def page_deposit():
         ok, msg = Bank.deposit(acc, pin, int(amount))
         show_result(ok, msg, "🤑")
         if ok:
-            st.toast("Pop! Money added to your account.", icon="💰")
+            st.toast("Pop! Money's in your account.", icon="💰")
             play_sound("deposit")
 
 
 def page_withdraw():
-    page_head("💸", "Withdraw money", "Take out what you need, up to your balance.", "#FFD3CE")
+    page_head("💸", "Withdraw money", "Take out what you need, up to your balance.", "#FFE7A3")
     with st.form("withdraw_form"):
         acc, pin = credentials("wd")
         amount = st.number_input("💵 Amount", min_value=0, step=100)
@@ -583,12 +583,12 @@ def page_withdraw():
         ok, msg = Bank.withdraw(acc, pin, int(amount))
         show_result(ok, msg, "💸")
         if ok:
-            st.toast("Cash out! Money is on its way.", icon="💸")
+            st.toast("Cashed out! Go treat yourself.", icon="💸")
             play_sound("withdraw")
 
 
 def page_details():
-    page_head("🔍", "Account details", "Enter your account number and PIN to see everything.", "#CFEFFF")
+    page_head("🔍", "Account details", "Enter your account number and PIN to see everything.", "#C9F0FF")
     with st.form("show_form"):
         acc, pin = credentials("show")
         submitted = st.form_submit_button("🔍 Show details")
@@ -633,7 +633,7 @@ def page_details():
 
 
 def page_update():
-    page_head("✏️", "Update details", "Change your info. Blank fields stay as they are.", "#E2DEFF")
+    page_head("✏️", "Update details", "Change your info. Blank fields stay as they are.", "#E2D4FF")
     st.info("Account number and balance can't be changed.", icon="ℹ️")
     with st.form("update_form"):
         acc, pin = credentials("upd")
@@ -649,7 +649,7 @@ def page_update():
 
 
 def page_delete():
-    page_head("🗑️", "Delete account", "This is permanent. Your account and balance will be removed.", "#FFC2BA")
+    page_head("🗑️", "Delete account", "This is permanent. Your account and balance will be removed.", "#FFC4C4")
     with st.form("delete_form"):
         acc, pin = credentials("del")
         confirm = st.checkbox("😢 I really want to delete my account")
@@ -672,11 +672,11 @@ PAGES = {
 }
 
 with st.sidebar:
-    render('<div class="side-brand">🏦 Bank App</div>')
+    render('<div class="side-brand">🏦 Bank App ✨</div>')
     choice = st.radio("Menu", list(PAGES), label_visibility="collapsed")
     st.toggle("🔊 Sound effects", value=True, key="sound_on")
-    render('<div class="side-tip">🔒 <b>Keep it safe</b><br>Never share your PIN with anyone.</div>')
+    render('<div class="side-tip">🔒 <b>PIN = private</b><br>Never share it, not even with your bestie.</div>')
 
 hero()
 PAGES[choice]()
-render('<div class="foot">Made with 💚 and Streamlit</div>')
+render('<div class="foot">Made with 💜 and Streamlit</div>')
