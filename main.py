@@ -230,12 +230,18 @@ CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg: #F3F5F9; --card: #FFFFFF; --ink: #0F1B33; --text: #1E293B; --muted: #64748B;
+  --bg: #F3F5F9; --card: #FFFFFF; --ink: #0F1B33; --text: #1E293B; --muted: #475569;
   --line: #E2E8F0; --brand: #2563EB; --brand-dark: #1D4ED8; --navy: #0B1F3A;
   --ok: #059669; --danger: #DC2626;
 }
 
-.stApp { background: var(--bg); color: var(--text); color-scheme: light; }
+.stApp {
+  color: var(--text); color-scheme: light; background-color: #E4ECFF; background-attachment: fixed;
+  background-image:
+    radial-gradient(900px 520px at 6% -6%, rgba(99,102,241,.24), transparent 60%),
+    radial-gradient(820px 520px at 100% 0%, rgba(14,165,233,.22), transparent 55%),
+    linear-gradient(180deg, #E9F0FF 0%, #DAE5FB 100%);
+}
 .stApp, .stApp p, .stApp label, .stApp input, .stApp button, .stApp li, .stApp td, .stApp th {
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
@@ -251,13 +257,13 @@ CSS = """
 }
 .stApp .hero .big { font-size: 2.2rem; line-height: 1; background: rgba(255,255,255,.12); border-radius: 14px; padding: 10px 12px; }
 .stApp .hero h1 { font-weight: 700; font-size: 1.7rem; line-height: 1.2; margin: 0; padding: 0; color: #fff; letter-spacing: -.01em; }
-.stApp .hero p { margin: 4px 0 0; color: #CBD5E1; font-size: .95rem; }
+.stApp .hero p { margin: 4px 0 0; color: #E2E8F0; font-size: .95rem; }
 
 /* page header */
 .stApp .page-head { display: flex; align-items: center; gap: 14px; margin: 4px 0 18px; }
 .stApp .page-head .emo { font-size: 1.6rem; line-height: 1; border-radius: 12px; padding: 12px; }
 .stApp .page-head h2 { font-weight: 700; font-size: 1.4rem; margin: 0; padding: 0; color: var(--ink); }
-.stApp .page-head p { margin: 0; color: var(--muted); font-size: .92rem; }
+.stApp .page-head p { margin: 0; color: #334155; font-size: .92rem; }
 
 /* forms + inputs (explicit light colours so typed text is always readable) */
 .stApp [data-testid="stForm"] {
@@ -274,7 +280,7 @@ CSS = """
 .stApp input, .stApp textarea {
   background: #fff !important; color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; caret-color: var(--brand);
 }
-.stApp input::placeholder { color: #94A3B8 !important; -webkit-text-fill-color: #94A3B8 !important; }
+.stApp input::placeholder { color: #64748B !important; -webkit-text-fill-color: #64748B !important; }
 .stApp [data-testid="stNumberInputContainer"] button, .stApp [data-testid="stTextInputRootElement"] button {
   background: #F1F5F9 !important; color: var(--ink) !important;
 }
@@ -335,6 +341,27 @@ CSS = """
 .stApp .info .v { font-weight: 600; word-break: break-all; }
 .stApp .sec { font-weight: 700; font-size: 1.1rem; color: var(--ink); margin: 22px 0 8px; }
 .stApp .foot { text-align: center; margin-top: 32px; color: var(--muted); font-size: .85rem; }
+
+
+/* readability overrides: solid colours everywhere, independent of the browser's dark/light mode */
+.stApp [data-testid="stHeader"], .stApp [data-testid="stHeader"] * { color: var(--ink) !important; }
+.stApp [data-testid="stCaptionContainer"], .stApp [data-testid="stCaptionContainer"] * { color: #334155 !important; opacity: 1 !important; }
+.stApp [data-testid="stCheckbox"] label, .stApp [data-testid="stCheckbox"] label * { color: var(--ink) !important; }
+.stApp [data-testid="stAlert"] { --alert-bg: #EAF2FF; --alert-line: #BFD3F7; }
+.stApp [data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) { --alert-bg: #E3F8EC; --alert-line: #8FD6AE; }
+.stApp [data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) { --alert-bg: #FFF4D6; --alert-line: #EBC96B; }
+.stApp [data-testid="stAlert"]:has([data-testid="stAlertContentError"]) { --alert-bg: #FDE8E8; --alert-line: #F0A3A3; }
+.stApp [data-testid="stAlert"], .stApp [data-testid="stAlert"] > div, .stApp [data-testid="stAlertContainer"] { background: var(--alert-bg) !important; }
+.stApp [data-testid="stAlert"] { border: 1px solid var(--alert-line) !important; border-radius: 12px; }
+.stApp [data-testid="stAlert"], .stApp [data-testid="stAlert"] * { color: var(--ink) !important; opacity: 1 !important; }
+.stApp [data-testid="stCode"], .stApp [data-testid="stCode"] pre, .stApp [data-testid="stCode"] code { background: #0F1B33 !important; border-radius: 10px; }
+.stApp [data-testid="stCode"] * { color: #E6EDF7 !important; }
+.stApp [data-testid="stToast"] { background: #0F1B33 !important; }
+.stApp [data-testid="stToast"] * { color: #fff !important; }
+.stApp [data-baseweb="tab-border"] { background-color: #B8C7E3 !important; }
+.stApp table td { background: #fff !important; }
+.stApp table th { background: #EEF3FF !important; }
+.stApp .bank-card .lbl { opacity: 1; color: #DCE6FF; font-weight: 600; }
 
 /* sound player stays invisible but still plays (delete this rule to show the player) */
 .stApp [data-testid="stAudio"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
