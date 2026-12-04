@@ -227,128 +227,114 @@ class Bank:
 st.set_page_config(page_title="Bank App", page_icon="🏦", layout="centered")
 
 CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --mint: #EFE7FF;
-  --ink: #1E0F3C;
-  --sun: #C8FF3D;
-  --coral: #FF3B5C;
-  --lilac: #8B5CF6;
+  --bg: #F3F5F9; --card: #FFFFFF; --ink: #0F1B33; --text: #1E293B; --muted: #64748B;
+  --line: #E2E8F0; --brand: #2563EB; --brand-dark: #1D4ED8; --navy: #0B1F3A;
+  --ok: #059669; --danger: #DC2626;
 }
 
-/* page + faint emoji wallpaper */
-.stApp {
-  background-color: var(--mint);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ctext x='14' y='44' font-size='28' opacity='.16'%3E✨%3C/text%3E%3Ctext x='118' y='88' font-size='28' opacity='.16'%3E💸%3C/text%3E%3Ctext x='36' y='150' font-size='28' opacity='.16'%3E💜%3C/text%3E%3Ctext x='140' y='180' font-size='28' opacity='.16'%3E🔥%3C/text%3E%3C/svg%3E");
-  color: var(--ink);
-}
-.stApp, .stApp p, .stApp label, .stApp input, .stApp button, .stApp li {
-  font-family: 'Nunito', system-ui, sans-serif;
+.stApp { background: var(--bg); color: var(--text); color-scheme: light; }
+.stApp, .stApp p, .stApp label, .stApp input, .stApp button, .stApp li, .stApp td, .stApp th {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 .stApp header[data-testid="stHeader"] { background: transparent; }
 .stApp footer { visibility: hidden; }
-.stApp .block-container { max-width: 760px; padding-top: 2rem; }
+.stApp .block-container { max-width: 780px; padding-top: 2rem; }
 
-/* hero */
+/* header banner */
 .stApp .hero {
-  background: linear-gradient(135deg, #F0359A 0%, #8B5CF6 55%, #2F9CF0 100%);
-  border: 2px solid var(--ink); border-radius: 28px; padding: 24px 28px; margin-bottom: 30px;
-  display: flex; align-items: center; gap: 22px;
-  box-shadow: 0 8px 0 var(--sun);
+  background: linear-gradient(120deg, var(--navy) 0%, #1E40AF 100%); border-radius: 16px;
+  padding: 22px 26px; margin-bottom: 24px; display: flex; align-items: center; gap: 18px;
+  box-shadow: 0 6px 20px rgba(15,27,51,.18);
 }
-.stApp .hero .big { font-size: 3.8rem; line-height: 1; animation: bob 3.2s ease-in-out infinite; }
-.stApp .hero h1 {
-  font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 2.2rem;
-  line-height: 1.1; margin: 0; padding: 0; color: #fff;
-}
-.stApp .hero p { margin: 6px 0 0; color: #fff; font-weight: 700; }
-@keyframes bob { 50% { transform: translateY(-7px) rotate(-5deg); } }
-@media (prefers-reduced-motion: reduce) { .stApp .hero .big { animation: none; } }
+.stApp .hero .big { font-size: 2.2rem; line-height: 1; background: rgba(255,255,255,.12); border-radius: 14px; padding: 10px 12px; }
+.stApp .hero h1 { font-weight: 700; font-size: 1.7rem; line-height: 1.2; margin: 0; padding: 0; color: #fff; letter-spacing: -.01em; }
+.stApp .hero p { margin: 4px 0 0; color: #CBD5E1; font-size: .95rem; }
 
 /* page header */
-.stApp .page-head {
-  border: 2px solid var(--ink); border-radius: 22px; padding: 16px 20px; margin-bottom: 20px;
-  display: flex; align-items: center; gap: 16px; box-shadow: 0 5px 0 var(--ink); color: var(--ink);
-}
-.stApp .page-head .emo { font-size: 2.5rem; line-height: 1; }
-.stApp .page-head h2 {
-  font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.6rem;
-  margin: 0; padding: 0; color: var(--ink);
-}
-.stApp .page-head p { margin: 0; color: var(--ink); opacity: .8; }
+.stApp .page-head { display: flex; align-items: center; gap: 14px; margin: 4px 0 18px; }
+.stApp .page-head .emo { font-size: 1.6rem; line-height: 1; border-radius: 12px; padding: 12px; }
+.stApp .page-head h2 { font-weight: 700; font-size: 1.4rem; margin: 0; padding: 0; color: var(--ink); }
+.stApp .page-head p { margin: 0; color: var(--muted); font-size: .92rem; }
 
-/* forms + inputs */
+/* forms + inputs (explicit light colours so typed text is always readable) */
 .stApp [data-testid="stForm"] {
-  background: #fff; border: 2px solid var(--ink); border-radius: 22px;
-  padding: 22px; box-shadow: 0 5px 0 var(--ink);
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+  box-shadow: 0 1px 3px rgba(15,27,51,.06);
 }
-.stApp [data-testid="stWidgetLabel"] p,
-.stApp [data-testid="stCheckbox"] p,
-.stApp [data-testid="stCaptionContainer"] { color: var(--ink); font-weight: 700; }
-.stApp div[data-baseweb="input"], .stApp div[data-baseweb="base-input"] { background: #FAF6FF; border-radius: 12px; }
-.stApp div[data-baseweb="input"] { border: 2px solid #D6C8F5; }
-.stApp div[data-baseweb="input"]:focus-within { border-color: var(--ink); }
-.stApp input { color: var(--ink); }
+.stApp [data-testid="stWidgetLabel"] p, .stApp [data-testid="stCheckbox"] p,
+.stApp [data-testid="stCaptionContainer"] { color: var(--text); font-weight: 600; font-size: .9rem; }
+.stApp div[data-baseweb="input"], .stApp div[data-baseweb="base-input"], .stApp div[data-baseweb="textarea"] {
+  background: #fff !important; border-radius: 10px;
+}
+.stApp div[data-baseweb="input"] { border: 1px solid #CBD5E1 !important; }
+.stApp div[data-baseweb="input"]:focus-within { border-color: var(--brand) !important; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+.stApp input, .stApp textarea {
+  background: #fff !important; color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; caret-color: var(--brand);
+}
+.stApp input::placeholder { color: #94A3B8 !important; -webkit-text-fill-color: #94A3B8 !important; }
+.stApp [data-testid="stNumberInputContainer"] button, .stApp [data-testid="stTextInputRootElement"] button {
+  background: #F1F5F9 !important; color: var(--ink) !important;
+}
+.stApp [data-testid="stNumberInputContainer"] button svg, .stApp [data-testid="stTextInputRootElement"] button svg { fill: currentColor; color: var(--ink); }
+.stApp [data-testid="InputInstructions"] { color: var(--muted) !important; }
 
 /* buttons */
 .stApp [data-testid="stFormSubmitButton"] button {
-  background: var(--sun); color: var(--ink); border: 2px solid var(--ink); border-radius: 14px;
-  padding: .55rem 1.5rem; box-shadow: 0 4px 0 var(--ink);
-  transition: transform .08s, box-shadow .08s;
+  background: var(--brand); color: #fff; border: 0; border-radius: 10px; padding: .6rem 1.4rem;
+  box-shadow: 0 1px 2px rgba(15,27,51,.2); transition: background .15s;
 }
-.stApp [data-testid="stFormSubmitButton"] button:hover { background: #DBFF7A; color: var(--ink); border-color: var(--ink); }
-.stApp [data-testid="stFormSubmitButton"] button:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
-.stApp [data-testid="stFormSubmitButton"] button p { color: inherit; font-weight: 800; font-size: 1.05rem; }
-.stApp button[kind="primaryFormSubmit"], .stApp button[data-testid="stBaseButton-primaryFormSubmit"] {
-  background: var(--coral); color: #fff;
-}
-.stApp button[kind="primaryFormSubmit"]:hover, .stApp button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
-  background: #FF8579; color: #fff;
-}
+.stApp [data-testid="stFormSubmitButton"] button:hover { background: var(--brand-dark); color: #fff; }
+.stApp [data-testid="stFormSubmitButton"] button p { color: #fff; font-weight: 600; }
+.stApp button[kind="primaryFormSubmit"], .stApp button[data-testid="stBaseButton-primaryFormSubmit"] { background: var(--danger); }
+.stApp button[kind="primaryFormSubmit"]:hover, .stApp button[data-testid="stBaseButton-primaryFormSubmit"]:hover { background: #B91C1C; }
 
-/* alerts */
-.stApp [data-testid="stAlert"] { border: 2px solid var(--ink); border-radius: 16px; }
+/* alerts, tabs, tables */
+.stApp [data-testid="stAlert"] { border-radius: 12px; border: 1px solid var(--line); }
 .stApp [data-testid="stAlert"] p { color: var(--ink); }
+.stApp [data-baseweb="tab-list"] { gap: 6px; }
+.stApp [data-baseweb="tab"] p { color: var(--muted); font-weight: 600; }
+.stApp [data-baseweb="tab"][aria-selected="true"] p { color: var(--brand); }
+.stApp [data-baseweb="tab-highlight"] { background-color: var(--brand); }
+.stApp table, .stApp table td, .stApp table th { color: var(--ink) !important; border-color: var(--line) !important; }
 
 /* sidebar */
-.stApp [data-testid="stSidebar"] { background: var(--ink); }
-.stApp [data-testid="stSidebar"] * { color: #fff; }
-.stApp [data-testid="stSidebar"] .side-brand { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.6rem; margin-bottom: 10px; }
-.stApp [data-testid="stSidebar"] [role="radiogroup"] { gap: 8px; }
-.stApp [data-testid="stSidebar"] [data-baseweb="radio"] {
-  background: rgba(255,255,255,.08); border-radius: 14px; padding: 10px 14px; margin: 0; width: 100%;
-}
+.stApp [data-testid="stSidebar"] { background: var(--navy); }
+.stApp [data-testid="stSidebar"] * { color: #E2E8F0; }
+.stApp [data-testid="stSidebar"] .side-brand { font-weight: 800; font-size: 1.3rem; color: #fff; margin-bottom: 14px; letter-spacing: -.01em; }
+.stApp [data-testid="stSidebar"] [role="radiogroup"] { gap: 4px; }
+.stApp [data-testid="stSidebar"] [data-baseweb="radio"] { background: transparent; border-radius: 10px; padding: 9px 12px; margin: 0; width: 100%; }
 .stApp [data-testid="stSidebar"] [data-baseweb="radio"] > div:first-child { display: none; }
-.stApp [data-testid="stSidebar"] [data-baseweb="radio"]:hover { background: rgba(255,255,255,.18); }
-.stApp [data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) { background: var(--sun); }
-.stApp [data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) * { color: var(--ink); font-weight: 800; }
-.stApp [data-testid="stSidebar"] .side-tip { background: rgba(255,255,255,.1); border-radius: 14px; padding: 12px 14px; margin-top: 22px; font-size: .92rem; }
+.stApp [data-testid="stSidebar"] [data-baseweb="radio"]:hover { background: rgba(255,255,255,.08); }
+.stApp [data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) { background: var(--brand); }
+.stApp [data-testid="stSidebar"] [data-baseweb="radio"]:has(input:checked) * { color: #fff; font-weight: 600; }
+.stApp [data-testid="stSidebar"] .side-tip { background: rgba(255,255,255,.07); border-radius: 10px; padding: 12px 14px; margin-top: 20px; font-size: .88rem; color: #CBD5E1; }
 
 /* bank card, balance, info rows */
 .stApp .bank-card {
-  background: linear-gradient(135deg, #F0359A, #8B5CF6 60%, #2F9CF0); color: #fff;
-  border: 2px solid var(--ink); border-radius: 22px; padding: 22px 26px;
-  box-shadow: 0 6px 0 var(--ink); margin: 4px 0 22px;
+  background: linear-gradient(135deg, #0B1F3A 0%, #1D4ED8 100%); color: #fff; border-radius: 18px;
+  padding: 22px 26px; box-shadow: 0 10px 24px rgba(29,78,216,.25); margin: 4px 0 20px;
 }
-.stApp .bank-card .chip { font-size: 2rem; line-height: 1; }
-.stApp .bank-card .num { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.8rem; letter-spacing: .08em; margin: 10px 0 6px; word-break: break-all; }
+.stApp .bank-card .chip { font-size: 1.8rem; line-height: 1; }
+.stApp .bank-card .num { font-weight: 700; font-size: 1.55rem; letter-spacing: .1em; margin: 14px 0 10px; word-break: break-all; }
 .stApp .bank-card .row { display: flex; justify-content: space-between; align-items: flex-end; }
-.stApp .bank-card .lbl { font-size: .8rem; opacity: .85; }
+.stApp .bank-card .lbl { font-size: .78rem; opacity: .8; }
 .stApp .balance {
-  background: var(--sun); color: var(--ink); border: 2px solid var(--ink); border-radius: 22px;
-  padding: 18px 24px; box-shadow: 0 5px 0 var(--ink); margin-bottom: 22px;
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: 14px;
+  padding: 16px 22px; margin-bottom: 18px; color: var(--muted); font-weight: 600;
 }
-.stApp .balance .amt { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 2.8rem; line-height: 1.1; }
+.stApp .balance .amt { font-weight: 800; font-size: 2.3rem; color: var(--ink); line-height: 1.15; letter-spacing: -.02em; }
 .stApp .info {
-  display: flex; align-items: center; gap: 14px; background: #fff; color: var(--ink);
-  border: 2px solid var(--ink); border-radius: 16px; padding: 10px 16px; margin-bottom: 10px;
+  display: flex; align-items: center; gap: 14px; background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin-bottom: 8px;
 }
-.stApp .info .emo { font-size: 1.6rem; }
-.stApp .info .k { font-size: .85rem; opacity: .7; }
-.stApp .info .v { font-weight: 800; word-break: break-all; }
-.stApp .foot { text-align: center; margin-top: 36px; opacity: .7; }
-.stApp .sec { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 1.35rem; color: var(--ink); margin: 22px 0 8px; }
+.stApp .info .emo { font-size: 1.3rem; }
+.stApp .info .k { font-size: .8rem; color: var(--muted); }
+.stApp .info .v { font-weight: 600; word-break: break-all; }
+.stApp .sec { font-weight: 700; font-size: 1.1rem; color: var(--ink); margin: 22px 0 8px; }
+.stApp .foot { text-align: center; margin-top: 32px; color: var(--muted); font-size: .85rem; }
 
 /* sound player stays invisible but still plays (delete this rule to show the player) */
 .stApp [data-testid="stAudio"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
@@ -374,15 +360,15 @@ def render(markup):
 
 def hero():
     render(
-        """<div class="hero"><div class="big">😎</div>
+        """<div class="hero"><div class="big">🏦</div>
         <div><h1>Bank Management System</h1>
-        <p>💜 Open it, stack it, spend it. Zero stress, all vibes. ✨</p></div></div>"""
+        <p>Open accounts, move money and track every transaction in one place.</p></div></div>"""
     )
 
 
 def page_head(emoji, title, subtitle, color):
     render(
-        f"""<div class="page-head" style="background:{color}"><div class="emo">{emoji}</div>
+        f"""<div class="page-head"><div class="emo" style="background:{color}">{emoji}</div>
         <div><h2>{title}</h2><p>{subtitle}</p></div></div>"""
     )
 
@@ -511,8 +497,7 @@ def show_new_account(ok, result):
     if not ok:
         st.error(result, icon="🚫")
         return
-    st.balloons()
-    st.success("You're in! Your account is live.", icon="🎉")
+    st.success("Account created successfully.", icon="🎉")
     render(bank_card(holder_names(result), result["account no."], result["type"]))
     st.warning("Save your account number — you need it to log in.", icon="📌")
     st.caption("📋 Tap the copy icon to grab your account number")
@@ -520,7 +505,7 @@ def show_new_account(ok, result):
 
 
 def page_create():
-    page_head("🆕", "Open an account", "Pick the account that fits you. It takes under a minute.", "#FFD6EC")
+    page_head("🆕", "Open an account", "Pick the account that fits you. It takes under a minute.", "#DBEAFE")
     solo, minor, joint = st.tabs(["🧑 Savings", "🧒 Minor", "👫 Joint"])
 
     with solo:
@@ -560,35 +545,35 @@ def page_create():
 
 
 def page_deposit():
-    page_head("💰", "Deposit money", "Add up to 10,000 in a single deposit.", "#E4FFA8")
+    page_head("💰", "Deposit money", "Add up to 10,000 in a single deposit.", "#D1FAE5")
     with st.form("deposit_form"):
         acc, pin = credentials("dep")
         amount = st.number_input("💵 Amount (max 10,000)", min_value=0, step=100)
         submitted = st.form_submit_button("💰 Deposit")
     if submitted:
         ok, msg = Bank.deposit(acc, pin, int(amount))
-        show_result(ok, msg, "🤑")
+        show_result(ok, msg, "✅")
         if ok:
-            st.toast("Pop! Money's in your account.", icon="💰")
+            st.toast("Deposit successful.", icon="💰")
             play_sound("deposit")
 
 
 def page_withdraw():
-    page_head("💸", "Withdraw money", "Take out what you need, up to your balance.", "#FFE7A3")
+    page_head("💸", "Withdraw money", "Take out what you need, up to your balance.", "#FEF3C7")
     with st.form("withdraw_form"):
         acc, pin = credentials("wd")
         amount = st.number_input("💵 Amount", min_value=0, step=100)
         submitted = st.form_submit_button("💸 Withdraw")
     if submitted:
         ok, msg = Bank.withdraw(acc, pin, int(amount))
-        show_result(ok, msg, "💸")
+        show_result(ok, msg, "✅")
         if ok:
-            st.toast("Cashed out! Go treat yourself.", icon="💸")
+            st.toast("Withdrawal successful.", icon="💸")
             play_sound("withdraw")
 
 
 def page_details():
-    page_head("🔍", "Account details", "Enter your account number and PIN to see everything.", "#C9F0FF")
+    page_head("🔍", "Account details", "Enter your account number and PIN to see everything.", "#E0F2FE")
     with st.form("show_form"):
         acc, pin = credentials("show")
         submitted = st.form_submit_button("🔍 Show details")
@@ -633,7 +618,7 @@ def page_details():
 
 
 def page_update():
-    page_head("✏️", "Update details", "Change your info. Blank fields stay as they are.", "#E2D4FF")
+    page_head("✏️", "Update details", "Change your info. Blank fields stay as they are.", "#EDE9FE")
     st.info("Account number and balance can't be changed.", icon="ℹ️")
     with st.form("update_form"):
         acc, pin = credentials("upd")
@@ -649,7 +634,7 @@ def page_update():
 
 
 def page_delete():
-    page_head("🗑️", "Delete account", "This is permanent. Your account and balance will be removed.", "#FFC4C4")
+    page_head("🗑️", "Delete account", "This is permanent. Your account and balance will be removed.", "#FEE2E2")
     with st.form("delete_form"):
         acc, pin = credentials("del")
         confirm = st.checkbox("😢 I really want to delete my account")
@@ -659,7 +644,7 @@ def page_delete():
             st.warning("Tick the confirmation box first.", icon="☝️")
         else:
             ok, msg = Bank.delete_account(acc, pin)
-            show_result(ok, msg, "👋")
+            show_result(ok, msg, "✅")
 
 
 PAGES = {
@@ -672,11 +657,11 @@ PAGES = {
 }
 
 with st.sidebar:
-    render('<div class="side-brand">🏦 Bank App ✨</div>')
+    render('<div class="side-brand">🏦 Bank App</div>')
     choice = st.radio("Menu", list(PAGES), label_visibility="collapsed")
     st.toggle("🔊 Sound effects", value=True, key="sound_on")
-    render('<div class="side-tip">🔒 <b>PIN = private</b><br>Never share it, not even with your bestie.</div>')
+    render('<div class="side-tip">🔒 <b>Keep your PIN private</b><br>Never share it with anyone.</div>')
 
 hero()
 PAGES[choice]()
-render('<div class="foot">Made with 💜 and Streamlit</div>')
+render('<div class="foot">Bank Management System · Built with Streamlit</div>')
