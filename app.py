@@ -520,42 +520,43 @@ def show_new_account(ok, result):
 
 
 def page_create():
-    page_head("🆕", "Create account", "A personal savings account. Takes under a minute.", "#FFD6EC")
-    with st.form("create_form"):
-        name = st.text_input("🧑 Name", placeholder="Your full name", key="s_name")
-        age = st.number_input("🎂 Age", min_value=0, max_value=120, value=18, step=1, key="s_age")
-        contact, email, pin = contact_fields("s")
-        submitted = st.form_submit_button("🚀 Create account")
-    if submitted:
-        show_new_account(*Bank.create_account(name, int(age), contact, email, pin))
+    page_head("🆕", "Open an account", "Pick the account that fits you. It takes under a minute.", "#FFD6EC")
+    solo, minor, joint = st.tabs(["🧑 Savings", "🧒 Minor", "👫 Joint"])
 
+    with solo:
+        with st.form("create_form"):
+            name = st.text_input("🧑 Name", placeholder="Your full name", key="s_name")
+            age = st.number_input("🎂 Age", min_value=0, max_value=120, value=18, step=1, key="s_age")
+            contact, email, pin = contact_fields("s")
+            submitted = st.form_submit_button("🚀 Create account")
+        if submitted:
+            show_new_account(*Bank.create_account(name, int(age), contact, email, pin))
 
-def page_minor():
-    page_head("🧒", "Minor account", "For children under 18. A parent or guardian (18+) looks after it.", "#FFE7A3")
-    with st.form("minor_form"):
-        c1, c2 = st.columns(2)
-        name = c1.text_input("🧒 Minor's name", key="m_name")
-        age = c2.number_input("🎂 Minor's age", min_value=0, max_value=17, value=10, step=1, key="m_age")
-        guardian = c1.text_input("🧑 Guardian's name", key="m_guardian")
-        g_age = c2.number_input("🎂 Guardian's age", min_value=0, max_value=120, value=30, step=1, key="m_gage")
-        contact, email, pin = contact_fields("m")
-        submitted = st.form_submit_button("🚀 Open minor account")
-    if submitted:
-        show_new_account(*Bank.create_minor(name, int(age), guardian, int(g_age), contact, email, pin))
+    with minor:
+        st.info("For children under 18. A parent or guardian (18+) looks after it.", icon="🧒")
+        with st.form("minor_form"):
+            c1, c2 = st.columns(2)
+            name = c1.text_input("🧒 Minor's name", key="m_name")
+            age = c2.number_input("🎂 Minor's age", min_value=0, max_value=17, value=10, step=1, key="m_age")
+            guardian = c1.text_input("🧑 Guardian's name", key="m_guardian")
+            g_age = c2.number_input("🎂 Guardian's age", min_value=0, max_value=120, value=30, step=1, key="m_gage")
+            contact, email, pin = contact_fields("m")
+            submitted = st.form_submit_button("🚀 Open minor account")
+        if submitted:
+            show_new_account(*Bank.create_minor(name, int(age), guardian, int(g_age), contact, email, pin))
 
-
-def page_joint():
-    page_head("👫", "Joint account", "Share one account with someone. Both holders must be 18+.", "#C9F0FF")
-    with st.form("joint_form"):
-        c1, c2 = st.columns(2)
-        name = c1.text_input("🧑 First holder's name", key="j_name")
-        age = c2.number_input("🎂 First holder's age", min_value=0, max_value=120, value=25, step=1, key="j_age")
-        name2 = c1.text_input("🧑 Second holder's name", key="j_name2")
-        age2 = c2.number_input("🎂 Second holder's age", min_value=0, max_value=120, value=25, step=1, key="j_age2")
-        contact, email, pin = contact_fields("j")
-        submitted = st.form_submit_button("🚀 Open joint account")
-    if submitted:
-        show_new_account(*Bank.create_joint(name, int(age), name2, int(age2), contact, email, pin))
+    with joint:
+        st.info("Share one account with a partner, family member or friend. Both must be 18+.", icon="👫")
+        with st.form("joint_form"):
+            c1, c2 = st.columns(2)
+            name = c1.text_input("🧑 First holder's name", key="j_name")
+            age = c2.number_input("🎂 First holder's age", min_value=0, max_value=120, value=25, step=1, key="j_age")
+            name2 = c1.text_input("🧑 Second holder's name", key="j_name2")
+            age2 = c2.number_input("🎂 Second holder's age", min_value=0, max_value=120, value=25, step=1, key="j_age2")
+            contact, email, pin = contact_fields("j")
+            submitted = st.form_submit_button("🚀 Open joint account")
+        if submitted:
+            show_new_account(*Bank.create_joint(name, int(age), name2, int(age2), contact, email, pin))
 
 
 def page_deposit():
@@ -663,8 +664,6 @@ def page_delete():
 
 PAGES = {
     "🆕 Create Account": page_create,
-    "🧒 Minor Account": page_minor,
-    "👫 Joint Account": page_joint,
     "💰 Deposit Money": page_deposit,
     "💸 Withdraw Money": page_withdraw,
     "🔍 Show Details": page_details,
